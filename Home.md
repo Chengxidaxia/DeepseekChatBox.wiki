@@ -1,18 +1,41 @@
 # DeepSeek ChatBox Wiki
 
-基于 DeepSeek 官方 API 的本地全功能对话客户端。当前版本 **v1.16.5**（uniqueVersion `101605`）。
+基于 DeepSeek 官方 API 的本地全功能对话客户端。当前版本 **v1.16.6**（uniqueVersion `101606`）。
 
-## 文档
+## 从这里开始
 
 | 页面 | 内容 |
 | --- | --- |
-| [[CPL 插件开发]] | 插件包结构、`data.json` 字段、三种写法、依赖与版本条件、调试 |
-| [[CPL 接口文档]] | 144 个 API 全表（按命名空间分组），含权限与调用示例 |
+| [[快速开始]] | 5 分钟做一个「输入清理」插件：目录、`data.json`、`contents/*.json`、打包、安装、验证 |
+| [[CPL 插件开发]] | 插件包**完整目录结构**（`data.json` / `contents/` / `scripts/` / `assets/` / `fav.png`）、全部清单字段、三种写法、权限、依赖、调试 |
+| [[JSON 插件参考]] | `contents/*.json` 逐字段参考：方法对象、action 对象、`event` 的三种形态、`{{…}}` 取值、执行顺序、常见报错 |
+| [[JS 插件]] | `scripts/*.js` 入口签名、注册工具 / hook / 插件 API / UI、存储与网络、沙箱限制 |
+| [[Python 插件]] | 设置里指定解释器、`import cdcp` 的三种写法、装饰器、调用全部接口、协议与生命周期、排错 |
+| [[CPL 接口文档]] | 147 个 API 全表（按命名空间分组），含权限与调用示例 |
 | [[CPL Hook 目录]] | 169 个 hook 全表，标注是否可改写上下文 |
 | [[内置工具]] | 44 个内置工具的说明 |
+| [[常见问题]] | 安装、版本条件、hook、js、py、运行环境的排错对照表 |
+
+## 一页看懂插件包
+
+```
+myplug/
+├─ data.json        清单（必需）：id / version / name / permissions / requires …
+├─ contents/        方法定义 *.json（json 插件的主体）
+│  └─ trim.json     { id, name, actions:[{type,event,args}], before, after }
+├─ scripts/         代码：*.js 或 *.py
+│  ├─ main.js       module.exports = function (api) { … }
+│  └─ main.py       import cdcp … cdcp.run()
+├─ assets/          静态资源（可选）
+└─ fav.png          图标（可选）
+```
+
+打包时 `data.json` 必须在 zip 根目录：进入插件目录压缩，不要压外层文件夹。
 
 ## 常用入口
 
 - 插件管理：程序内 `/cpl`
-- 设置：`/settings/general`、`/settings/model`、`/settings/gen`、`/settings/data`、`/settings/about`
+- 设置：`/settings/general`（含 **Python 解释器**）、`/settings/model`、`/settings/gen`、`/settings/data`、`/settings/about`
+- 插件日志：`GET /api/cpl/logs?plugin=<id>&limit=200`
+- Python 探测：`POST /api/python/probe`、`GET /api/python/status`
 - 自检：`node scripts/check.mjs`
