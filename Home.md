@@ -1,6 +1,6 @@
 # DeepSeek ChatBox Wiki
 
-基于 DeepSeek 官方 API 的本地全功能对话客户端。当前版本 **v1.18.0**（uniqueVersion `101800`）。
+基于 DeepSeek 官方 API 的本地全功能对话客户端。当前版本 **v1.18.1**（uniqueVersion `101801`）。
 
 ## 从这里开始
 
